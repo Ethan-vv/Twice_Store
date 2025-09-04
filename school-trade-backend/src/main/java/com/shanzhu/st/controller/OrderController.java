@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.*;
 import javax.annotation.Resource;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
+import java.time.LocalDate;
+import java.util.Calendar;
 import java.util.Date;
 
 /**
@@ -49,7 +51,11 @@ public class OrderController {
         //生成订单号
         order.setOrderNumber(IdFactoryUtil.getOrderId());
         //设置订单创建时间为当前时间
-        order.setCreateTime(new Date());
+//      order.setCreateTime(new Date());
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(new Date());
+        calendar.add(Calendar.HOUR_OF_DAY, 8); // 添加8小时
+        order.setCreateTime(calendar.getTime());
         //设置订单所属用户id
         order.setUserId(Long.valueOf(shUserId));
         //设置订单状态为初始状态
@@ -107,7 +113,11 @@ public class OrderController {
     ) {
         if (order.getPaymentStatus() != null && order.getPaymentStatus().equals((byte) 1)) {
             //如果订单已支付，设置支付时间为当前时间
-            order.setPaymentTime(new Date());
+//          order.setPaymentTime(new Date());
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTime(new Date());
+            calendar.add(Calendar.HOUR_OF_DAY, 8); // 添加8小时
+            order.setPaymentTime(calendar.getTime());
         }
         //调用orderService层的updateOrder方法更新订单信息
         if (orderService.updateOrder(order)) {

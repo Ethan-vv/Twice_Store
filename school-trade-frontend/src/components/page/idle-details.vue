@@ -3,81 +3,118 @@
         <app-head></app-head>
         <app-body>
             <div class="idle-details-container">
-                <div class="details-header">
-                    <div class="details-header-user-info">
-                        <el-image
-                                style="width: 80px; height: 80px;border-radius: 5px;"
-                                :src="idleItemInfo.user.avatar"
-                                fit="contain"></el-image>
-                        <div style="margin-left: 10px;">
-                            <div class="details-header-user-info-nickname">{{idleItemInfo.user.nickname}}</div>
-                            <div class="details-header-user-info-time">{{idleItemInfo.user.signInTime.substring(0,10)}} 加入平台</div>
+                <!-- 商品信息卡片 -->
+                <el-card class="details-card" shadow="hover">
+                    <div class="details-header">
+                        <div class="details-header-user-info">
+                            <el-avatar :size="80" :src="idleItemInfo.user.avatar" fit="cover"></el-avatar>
+                            <div class="user-info-text">
+                                <div class="details-header-user-info-nickname">{{idleItemInfo.user.nickname}}</div>
+                                <div class="details-header-user-info-time">{{idleItemInfo.user.signInTime.substring(0,10)}} 加入平台</div>
+                            </div>
+                        </div>
+                        <div class="details-header-buy" :style="'width:'+(isMaster?'150px;':'280px;')">
+                            <div class="price-tag">￥{{idleItemInfo.idlePrice}}</div>
+                            <div v-if="!isMaster&&idleItemInfo.idleStatus!==1" class="status-tag off-shelf">闲置已下架或删除</div>
+                            <!-- isMaster条件判断达成，不同角色下可操作功能的变化 -->
+                            <el-button v-if="!isMaster&&idleItemInfo.idleStatus===1" type="danger" icon="el-icon-goods" @click="buyButton(idleItemInfo)">立即购买</el-button>
+                            <el-button v-if="!isMaster&&idleItemInfo.idleStatus===1" :type="isFavorite?'warning':'primary'" plain 
+                                :icon="isFavorite?'el-icon-star-on':'el-icon-star-off'" @click="favoriteButton(idleItemInfo)">
+                                {{isFavorite?'取消收藏':'收藏'}}
+                            </el-button>
+                            <el-button v-if="isMaster&&idleItemInfo.idleStatus===1" type="danger" icon="el-icon-remove-outline" @click="changeStatus(idleItemInfo,2)" plain>下架</el-button>
+                            <el-button v-if="isMaster&&idleItemInfo.idleStatus===2" type="success" icon="el-icon-circle-plus-outline" @click="changeStatus(idleItemInfo,1)" plain>重新上架</el-button>
                         </div>
                     </div>
-                    <div class="details-header-buy" :style="'width:'+(isMaster?'150px;':'280px;')">
-                        <div style="color: red;font-size: 18px;font-weight: 600;">￥{{idleItemInfo.idlePrice}}</div>
-                        <div v-if="!isMaster&&idleItemInfo.idleStatus!==1" style="color: red;font-size: 16px;">闲置已下架或删除</div>
-                        <!-- isMaster条件判断达成，不同角色下可操作功能的变化 -->
-                        <el-button v-if="!isMaster&&idleItemInfo.idleStatus===1" type="danger" plain @click="buyButton(idleItemInfo)">立即购买</el-button>
-                        <el-button v-if="!isMaster&&idleItemInfo.idleStatus===1" type="primary" plain @click="favoriteButton(idleItemInfo)">{{isFavorite?'取消收藏':'收藏'}}</el-button>
-                        <el-button v-if="isMaster&&idleItemInfo.idleStatus===1" type="danger" @click="changeStatus(idleItemInfo,2)" plain>下架</el-button>
-                        <el-button v-if="isMaster&&idleItemInfo.idleStatus===2" type="primary" @click="changeStatus(idleItemInfo,1)" plain>重新上架</el-button>
-                    </div>
-                </div>
 
-                <div class="details-info">
-                    <div class="details-info-title">{{idleItemInfo.idleName}}</div>
-                    <div class="details-info-main" v-html="idleItemInfo.idleDetails">
-                       
-                    </div>
-                    <div class="details-picture">
-                        <el-image v-for="(imgUrl,i) in idleItemInfo.pictureList"
-                                  style="width: 90%;margin-bottom: 2px;"
-                                  :src="imgUrl"
-                                  fit="contain"></el-image>
-                    </div>
-                </div>
+                    <el-divider></el-divider>
 
-                <div class="message-container" id="replyMessageLocation">
-                    <div class="message-title">全部留言</div>
-                    <div class="message-send">
-                        <div v-if="isReply" style="padding-bottom: 10px;">
-                            <el-button type="info" @click="cancelReply">回复：{{replyData.toMessage}} @{{replyData.toUserNickname}} <i class="el-icon-close el-icon--right"></i></el-button>
+                    <div class="details-info">
+                        <h1 class="details-info-title">{{idleItemInfo.idleName}}</h1>
+                        
+                        <div class="meta-info">
+                            <el-tag type="info" size="small"><i class="el-icon-price-tag"></i> {{formatIdleLabel(idleItemInfo.idleLabel)}}</el-tag>
+                            <el-tag type="info" size="small"><i class="el-icon-location-outline"></i> {{idleItemInfo.idlePlace}}</el-tag>
+                            <el-tag :type="idleItemInfo.idleStatus===1?'success':'danger'" size="small">
+                                <i :class="idleItemInfo.idleStatus===1?'el-icon-shopping-bag-2':'el-icon-lock'"></i> 
+                                {{idleItemInfo.idleStatus===1?'出售中':'已下架'}}
+                            </el-tag>
                         </div>
-                        <el-input
+                        
+                        <div class="details-info-main" v-html="idleItemInfo.idleDetails"></div>
+                        
+                        <div class="details-picture">
+                            <el-image 
+                                v-for="(imgUrl,i) in idleItemInfo.pictureList"
+                                :key="i"
+                                style="width: 100%; margin-bottom: 15px; border-radius: 8px;"
+                                :src="imgUrl"
+                                :preview-src-list="idleItemInfo.pictureList"
+                                fit="cover"
+                                lazy>
+                                <div slot="placeholder" class="image-slot">
+                                    <i class="el-icon-picture-outline"></i>
+                                </div>
+                            </el-image>
+                        </div>
+                    </div>
+                </el-card>
+
+                <!-- 留言区域卡片 -->
+                <el-card class="message-card" shadow="hover">
+                    <div class="message-container" id="replyMessageLocation">
+                        <h2 class="message-title"><i class="el-icon-chat-line-round"></i> 全部留言</h2>
+                        
+                        <div class="message-send">
+                            <div v-if="isReply" class="reply-indicator">
+                                <el-alert 
+                                    :title="'回复：'+replyData.toMessage+' @'+replyData.toUserNickname" 
+                                    type="info" 
+                                    :closable="true"
+                                    @close="cancelReply"
+                                    close-text="取消回复">
+                                </el-alert>
+                            </div>
+                            <el-input
                                 type="textarea"
-                                autosize
+                                :autosize="{ minRows: 3, maxRows: 6 }"
                                 placeholder="留言提问..."
                                 v-model="messageContent"
                                 maxlength="200"
                                 show-word-limit>
-                        </el-input>
-                        <div class="message-send-button">
-                            <el-button plain @click="sendMessage">发送留言</el-button>
+                            </el-input>
+                            <div class="message-send-button">
+                                <el-button type="primary" icon="el-icon-s-promotion" @click="sendMessage" :disabled="!messageContent.trim()">发送留言</el-button>
+                            </div>
                         </div>
-                    </div>
-                    <div>
-                        <div v-for="(mes,index) in messageList" class="message-container-list">
-                            <div class="message-container-list-left">
-                                <el-image
-                                        style="width: 55px; height: 55px;border-radius: 5px;"
-                                        :src="mes.fromU.avatar"
-                                        fit="contain"></el-image>
-                                <div class="message-container-list-text">
-                                    <div class="message-nickname">{{mes.fromU.nickname}}
-                                        {{mes.toU.nickname?' @'+mes.toU.nickname+'：'+
-                                        mes.toM.content.substring(0,10)+
-                                        (mes.toM.content.length>10?'...':''):''}}</div>
-                                    <div class="message-content" v-html="mes.content"></div>
-                                    <div class="message-time">{{mes.createTime}}</div>
+                        
+                        <div class="message-list">
+                            <div v-for="(mes,index) in messageList" :key="index" class="message-container-list">
+                                <div class="message-container-list-left">
+                                    <el-avatar :size="55" :src="mes.fromU.avatar" fit="cover"></el-avatar>
+                                    <div class="message-container-list-text">
+                                        <div class="message-nickname">
+                                            {{mes.fromU.nickname}}
+                                            <span v-if="mes.toU.nickname" class="reply-hint">
+                                                回复 @{{mes.toU.nickname}}：{{mes.toM.content.substring(0,10)}}{{mes.toM.content.length>10?'...':''}}
+                                            </span>
+                                        </div>
+                                        <div class="message-content" v-html="mes.content"></div>
+                                        <div class="message-time">{{mes.createTime}}</div>
+                                    </div>
+                                </div>
+                                <div class="message-container-list-right">
+                                    <el-button size="mini" icon="el-icon-chat-round" @click="replyMessage(index)">回复</el-button>
                                 </div>
                             </div>
-                            <div class="message-container-list-right">
-                                <el-button style="float: right;"  plain @click="replyMessage(index)">回复</el-button>
+                            
+                            <div v-if="messageList.length === 0" class="empty-message">
+                                <i class="el-icon-chat-dot-round"></i>
+                                <p>暂无留言，快来发表第一条评论吧</p>
                             </div>
                         </div>
                     </div>
-                </div>
+                </el-card>
             </div>
             <app-foot></app-foot>
         </app-body>
@@ -159,6 +196,17 @@
             });
         },
         methods: {
+            // 格式化分类标签
+            formatIdleLabel(label) {
+                const labelMap = {
+                    '1': '数码',
+                    '2': '家电',
+                    '3': '户外',
+                    '4': '图书',
+                    '5': '其他'
+                };
+                return labelMap[label] || '其他';
+            },
             //获取所有留言
             getAllIdleMessage(){
                 this.$api.getAllIdleMessage({
@@ -219,6 +267,7 @@
                     console.log(res);
                     if(res.status_code===1){
                         this.idleItemInfo.idleStatus=status;
+                        this.$message.success(status === 1 ? '商品已重新上架' : '商品已下架');
                     }else {
                         this.$message.error(res.msg)
                     }
@@ -342,117 +391,241 @@
 <style scoped>
     .idle-details-container {
         min-height: 85vh;
+        padding: 20px;
+        background-color: #f5f7fa;
+    }
+
+    .details-card, .message-card {
+        border-radius: 12px;
+        margin-bottom: 20px;
+        border: none;
     }
 
     .details-header {
-        height: 80px;
-        border-bottom: 10px solid #f6f6f6;
         display: flex;
         justify-content: space-between;
-        padding: 20px;
         align-items: center;
+        padding: 10px 0;
     }
 
     .details-header-user-info {
         display: flex;
+        align-items: center;
+    }
+
+    .user-info-text {
+        margin-left: 15px;
     }
 
     .details-header-user-info-nickname {
         font-weight: 600;
         font-size: 18px;
-        margin-bottom: 10px;
+        margin-bottom: 5px;
+        color: #303133;
     }
 
     .details-header-user-info-time {
-        font-size: 12px;
-        color: #555555;
+        font-size: 14px;
+        color: #909399;
+        margin-bottom: 8px;
     }
 
     .details-header-buy {
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        height: 50px;
-        width: 280px;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+    }
+
+    .price-tag {
+        color: #ff5000;
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    .status-tag {
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+    .off-shelf {
+        background-color: #fef0f0;
+        color: #f56c6c;
+        border: 1px solid #fde2e2;
     }
 
     .details-info {
-        padding: 20px 50px;
+        padding: 10px 0;
     }
 
     .details-info-title {
-        font-size: 22px;
-        font-weight: 600;
-        margin-bottom: 20px;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: #303133;
+        line-height: 1.4;
+    }
 
+    .meta-info {
+        margin-bottom: 20px;
+        display: flex;
+        gap: 10px;
     }
 
     .details-info-main {
-        font-size: 17px;
-        color: #121212;
-        line-height: 160%;
+        font-size: 16px;
+        color: #606266;
+        line-height: 1.8;
+        margin-bottom: 25px;
+    }
+
+    .details-info-main >>> p {
+        margin-bottom: 15px;
     }
 
     .details-picture {
-        margin: 20px 0;
+        margin: 25px 0;
         display: flex;
         flex-direction: column;
         align-items: center;
+        gap: 15px;
     }
 
     .message-container {
         min-height: 100px;
-        border-top: 10px solid #f6f6f6;
-        padding: 20px;
     }
 
     .message-title {
         font-size: 20px;
         font-weight: 600;
         margin-bottom: 20px;
+        color: #303133;
+        display: flex;
+        align-items: center;
+        gap: 8px;
     }
-    .message-send{
+
+    .message-send {
         min-height: 60px;
+        margin-bottom: 30px;
     }
-    .message-send-button{
-        margin-top: 10px;
+
+    .reply-indicator {
+        margin-bottom: 15px;
+    }
+
+    .message-send-button {
+        margin-top: 15px;
         display: flex;
         justify-content: flex-end;
     }
-    .message-container-list{
-        min-height: 60px;
-        border-top: 1px solid #eeeeee;
+
+    .message-list {
+        border-top: 1px solid #ebeef5;
+    }
+
+    .message-container-list {
+        padding: 20px 0;
         display: flex;
         justify-content: space-between;
-        align-items: center;
-        padding: 15px 0;
+        align-items: flex-start;
+        border-bottom: 1px solid #ebeef5;
     }
-    .message-container-list:first-child{
-        border-top:none;
+
+    .message-container-list:last-child {
+        border-bottom: none;
     }
-    .message-container-list-left{
-        width: 850px;
+
+    .message-container-list-left {
         display: flex;
+        flex: 1;
     }
-    .message-container-list-right{
-        width: 100px;
+
+    .message-container-list-text {
+        margin-left: 15px;
+        flex: 1;
     }
-    .message-container-list-text{
-        margin-left: 10px;
-    }
-    .message-nickname{
+
+    .message-nickname {
         font-weight: 600;
-        font-size: 18px;
-        padding-bottom: 5px;
-    }
-    .message-content{
         font-size: 16px;
-        padding-bottom: 15px;
-        color: #555555;
-        width: 770px;
+        margin-bottom: 8px;
+        color: #303133;
     }
-    .message-time{
+
+    .reply-hint {
+        font-weight: normal;
+        font-size: 14px;
+        color: #909399;
+    }
+
+    .message-content {
+        font-size: 15px;
+        color: #606266;
+        line-height: 1.6;
+        margin-bottom: 10px;
+    }
+
+    .message-content >>> br {
+        content: "";
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .message-time {
         font-size: 13px;
-        color: #555555;
+        color: #909399;
+    }
+
+    .empty-message {
+        text-align: center;
+        padding: 40px 0;
+        color: #c0c4cc;
+    }
+
+    .empty-message i {
+        font-size: 60px;
+        margin-bottom: 15px;
+        display: block;
+    }
+
+    .empty-message p {
+        font-size: 16px;
+    }
+
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+        .idle-details-container {
+            padding: 10px;
+        }
+        
+        .details-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        
+        .details-header-buy {
+            align-items: flex-start;
+            width: 100% !important;
+        }
+        
+        .details-info {
+            padding: 10px 0;
+        }
+        
+        .meta-info {
+            flex-wrap: wrap;
+        }
+        
+        .message-container-list {
+            flex-direction: column;
+        }
+        
+        .message-container-list-right {
+            margin-top: 15px;
+            align-self: flex-end;
+        }
     }
 </style>

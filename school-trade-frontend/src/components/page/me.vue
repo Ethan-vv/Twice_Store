@@ -1,12 +1,12 @@
 <template>
-    <div>
+    <div class="user-center-container">
         <app-head :nickname-value="userInfo.nickname"
                   :avatarValue="userInfo.avatar"></app-head>
         <app-body>
             <div v-show="!eidtAddress">
+                <!-- 用户信息卡片 -->
                 <div class="user-info-container">
-                    <div class="user-info-details">
-
+                    <div class="user-info-card">
                         <el-upload
                                 action="http://localhost:8080/file/"
                                 :on-success="fileHandleSuccess"
@@ -14,147 +14,142 @@
                                 accept="image/*"
                         >
                             <el-image
-                                    style="width: 120px; height: 120px;border-radius: 10px;"
+                                    class="user-avatar"
                                     :src="userInfo.avatar"
-                                    fit="contain"></el-image>
+                                    fit="cover"></el-image>
                         </el-upload>
-                        <div class="user-info-details-text">
-                            <div class="user-info-details-text-nickname">{{userInfo.nickname}}</div>
-                            <div class="user-info-details-text-time">{{userInfo.signInTime}} 加入平台</div>
-                            <div class="user-info-details-text-edit">
-                                <el-button type="primary" plain @click="userInfoDialogVisible = true">编辑个人信息</el-button>
+                        <div class="user-info-content">
+                            <h2 class="user-nickname">{{userInfo.nickname}}</h2>
+                            <p class="user-join-time">加入时间: {{userInfo.signInTime}}</p>
+                            <div class="user-actions">
+                                <el-button type="primary" icon="el-icon-edit" @click="userInfoDialogVisible = true">编辑资料</el-button>
+                                <el-button type="primary" plain icon="el-icon-location-outline" @click="eidtAddress=true">管理地址</el-button>
                             </div>
-                            <el-dialog
-                                    @close="finishEdit"
-                                    title="编辑个人信息"
-                                    :visible.sync="userInfoDialogVisible"
-                                    width="400px">
-                                <div class="edit-tip">昵称</div>
-                                <el-input
-                                        v-model="userInfo.nickname"
-                                        :disabled="notUserNicknameEdit"
-                                        @change="saveUserNickname">
-                                    <el-button slot="append" type="warning" icon="el-icon-edit"
-                                               @click="notUserNicknameEdit = false">编辑
-                                    </el-button>
-                                </el-input>
-
-                                <div v-if="userPasswordEdit">
-                                    <div class="edit-tip">原密码</div>
-                                    <el-input v-model="userPassword1" show-password></el-input>
-                                    <div class="edit-tip">新密码</div>
-                                    <el-input v-model="userPassword2" show-password></el-input>
-                                    <div class="edit-tip">确认新密码</div>
-                                    <el-input v-model="userPassword3" show-password></el-input>
-                                    <div class="edit-tip"></div>
-                                    <el-button @click="savePassword" plain>确认修改</el-button>
-                                </div>
-                                <div v-else>
-                                    <div class="edit-tip">密码</div>
-                                    <el-input
-                                            value="123456"
-                                            :disabled="true"
-                                            show-password>
-                                        <el-button slot="append" type="warning" icon="el-icon-edit"
-                                                   @click="userPasswordEdit = true">编辑
-                                        </el-button>
-                                    </el-input>
-                                </div>
-                                <span slot="footer" class="dialog-footer">
-                                <el-button @click="userInfoDialogVisible=false">完成</el-button>
-                            </span>
-                            </el-dialog>
                         </div>
                     </div>
-                    <div class="user-info-splace">
-                        <el-button type="primary" plain @click="eidtAddress=true">编辑收货地址</el-button>
-                    </div>
                 </div>
+
+                <!-- 个人信息编辑对话框 -->
+                <el-dialog
+                        @close="finishEdit"
+                        title="编辑个人信息"
+                        :visible.sync="userInfoDialogVisible"
+                        width="450px">
+                    <div class="edit-form">
+                        <div class="edit-tip">昵称</div>
+                        <el-input
+                                v-model="userInfo.nickname"
+                                :disabled="notUserNicknameEdit"
+                                @change="saveUserNickname">
+                            <el-button slot="append" type="warning" icon="el-icon-edit"
+                                       @click="notUserNicknameEdit = false">编辑
+                            </el-button>
+                        </el-input>
+
+                        <div v-if="userPasswordEdit">
+                            <div class="edit-tip">原密码</div>
+                            <el-input v-model="userPassword1" show-password></el-input>
+                            <div class="edit-tip">新密码</div>
+                            <el-input v-model="userPassword2" show-password></el-input>
+                            <div class="edit-tip">确认新密码</div>
+                            <el-input v-model="userPassword3" show-password></el-input>
+                            <div class="edit-tip"></div>
+                            <el-button type="primary" @click="savePassword" plain>确认修改</el-button>
+                        </div>
+                        <div v-else>
+                            <div class="edit-tip">密码</div>
+                            <el-input
+                                    value="123456"
+                                    :disabled="true"
+                                    show-password>
+                                <el-button slot="append" type="warning" icon="el-icon-edit"
+                                           @click="userPasswordEdit = true">编辑
+                                </el-button>
+                            </el-input>
+                        </div>
+                    </div>
+                    <span slot="footer" class="dialog-footer">
+                        <el-button @click="userInfoDialogVisible=false">完成</el-button>
+                    </span>
+                </el-dialog>
+
+                <!-- 商品列表区域 -->
                 <div class="idle-container">
-                    <el-tabs v-model="activeName" @tab-click="handleClick">
+                    <el-tabs v-model="activeName" class="idle-tabs">
                         <el-tab-pane label="我发布的" name="1"></el-tab-pane>
                         <el-tab-pane label="我下架的" name="2"></el-tab-pane>
                         <el-tab-pane label="我收藏的" name="3"></el-tab-pane>
                         <el-tab-pane label="我卖出的" name="4"></el-tab-pane>
                         <el-tab-pane label="我买到的" name="5"></el-tab-pane>
                     </el-tabs>
-                    <div class="idle-container-list">
-                        <div v-for="(item,index) in dataList[activeName-1]" class="idle-container-list-item">
-                            <div class="idle-container-list-item-detile" @click="toDetails(activeName,item)">
-                                <el-image
-                                        style="width: 100px; height: 100px;"
-                                        :src="item.imgUrl"
-                                        fit="cover">
+                    
+                    <div class="idle-list">
+                        <div v-for="(item,index) in dataList[activeName-1]" class="idle-item">
+                            <div class="idle-item-content" @click="toDetails(activeName,item)">
+                                <el-image class="idle-image" :src="item.imgUrl" fit="cover">
                                     <div slot="error" class="image-slot">
-                                        <i class="el-icon-picture-outline">无图</i>
+                                        <i class="el-icon-picture-outline"></i>
                                     </div>
                                 </el-image>
-                                <div class="idle-container-list-item-text">
-                                    <div class="idle-container-list-title">
-                                        {{item.idleName}}
+                                <div class="idle-info">
+                                    <h3 class="idle-title">{{item.idleName}}</h3>
+                                    <p class="idle-desc" v-html="item.idleDetails"></p>
+                                    <div class="idle-meta">
+                                        <span class="idle-time">{{item.timeStr}}</span>
+                                        <span class="idle-price">￥{{item.idlePrice}}</span>
+                                        <span v-if="(activeName==='4'||activeName==='5')" class="order-status">{{orderStatus[item.orderStatus]}}</span>
                                     </div>
-                                    <div class="idle-container-list-idle-details" v-html="item.idleDetails">
-                                        {{item.idleDetails}}
-                                    </div>
-                                    <div class="idle-container-list-idle-time">{{item.timeStr}}</div>
-
-                                    <div class="idle-item-foot">
-                                        <div class="idle-prive">￥{{item.idlePrice}}
-                                            {{(activeName==='4'||activeName==='5')?orderStatus[item.orderStatus]:''}}
-                                        </div>
-                                        <el-button v-if="activeName!=='4'&&activeName!=='5'" type="danger" size="mini" slot="reference"
-                                                   plain @click.stop="handle(activeName,item,index)">{{handleName[activeName-1]}}
-                                        </el-button>
-                                    </div>
+                                </div>
+                                <div class="idle-actions" v-if="activeName!=='4'&&activeName!=='5'">
+                                    <el-button type="danger" size="mini" plain @click.stop="handle(activeName,item,index)">
+                                        {{handleName[activeName-1]}}
+                                    </el-button>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div v-show="eidtAddress" class="address-container">
-                <el-page-header class="address-container-back" @back="eidtAddress=false"
-                                content="收货地址"></el-page-header>
-                <div class="address-container-add">
-                    <div class="address-container-add-title">新增收货地址</div>
-                    <div class="address-container-add-item">
-                        <el-input placeholder="请输入收货人姓名" v-model="addressInfo.consigneeName" maxlength="10"
-                                  show-word-limit>
-                            <div slot="prepend">收货人姓名</div>
-                        </el-input>
-                    </div>
-                    <div class="address-container-add-item">
-                        <el-input placeholder="请输入收货人手机号" v-model="addressInfo.consigneePhone"
-                                  onkeyup="this.value=this.value.replace(/[^\d.]/g,'');" maxlength="11" show-word-limit>
-                            <div slot="prepend">手机号</div>
-                        </el-input>
-                    </div>
 
-                    <div class="address-container-add-item">
-                        <span class="demonstration">省/市/区</span>
-                        <el-cascader
+            <!-- 地址管理区域 -->
+            <div v-show="eidtAddress" class="address-container">
+                <el-page-header class="address-header" @back="eidtAddress=false" content="收货地址管理"></el-page-header>
+                
+                <div class="address-form-container">
+                    <h3 class="form-title">新增收货地址</h3>
+                    <el-form class="address-form" label-position="top">
+                        <el-form-item label="收货人姓名">
+                            <el-input v-model="addressInfo.consigneeName" maxlength="10" show-word-limit></el-input>
+                        </el-form-item>
+                        <el-form-item label="手机号">
+                            <el-input v-model="addressInfo.consigneePhone" maxlength="11" show-word-limit></el-input>
+                        </el-form-item>
+                        <el-form-item label="省/市/区">
+                            <el-cascader
                                 :options="options"
                                 v-model="selectedOptions"
                                 @change="handleAddressChange"
                                 :separator="' '"
-                        >
-                        </el-cascader>
-                    </div>
-                    <div class="address-container-add-item">
-                        <el-input placeholder="请输入详细地址（如道路、门牌号、小区、楼栋号等信息）" v-model="addressInfo.detailAddress"
-                                  maxlength="50" show-word-limit>
-                            <div slot="prepend">详细地址</div>
-                        </el-input>
-                    </div>
-                    <el-checkbox v-model="addressInfo.defaultFlag">设置为默认地址</el-checkbox>
-                    <el-button style="margin-left: 20px;" @click="saveAddress">保存</el-button>
+                            ></el-cascader>
+                        </el-form-item>
+                        <el-form-item label="详细地址">
+                            <el-input 
+                                v-model="addressInfo.detailAddress"
+                                maxlength="50" 
+                                show-word-limit
+                                placeholder="请输入详细地址（如道路、门牌号、小区、楼栋号等信息）">
+                            </el-input>
+                        </el-form-item>
+                        <el-form-item>
+                            <el-checkbox v-model="addressInfo.defaultFlag">设为默认地址</el-checkbox>
+                            <el-button type="primary" @click="saveAddress">保存地址</el-button>
+                        </el-form-item>
+                    </el-form>
                 </div>
-                <div class="address-container-list">
-                    <div style="color: #409EFF;font-size: 15px;padding-left: 10px;">已有收货地址</div>
-                    <el-table
-                            stripe
-                            :data="addressData"
-                            style="width: 100%">
+                
+                <div class="address-list-container">
+                    <h3 class="list-title">我的收货地址</h3>
+                    <el-table class="address-table" :data="addressData" stripe>
                         <el-table-column
                                 prop="consigneeName"
                                 label="收货人姓名"
@@ -257,50 +252,33 @@
                 addressData: []
             };
         },
-        //组件创建时执行的钩子函数
         created() {
-            //如果全局数据中没有用户信息，则从接口获取
             if (!this.$globalData.userInfo.nickname) {
                 this.$api.getUserInfo().then(res => {
                     if (res.status_code === 1) {
-                        //截取注册时间
                         res.data.signInTime = res.data.signInTime.substring(0, 10);
                         console.log(res.data);
-                        //将用户信息保存到全局数据中
                         this.$globalData.userInfo = res.data;
-                        //将用户信息赋值给本地数据
                         this.userInfo = this.$globalData.userInfo;
                     }
                 })
             } else {
-                //如果全局数据中国有用户信息，则直接赋值给本地数据
                 this.userInfo = this.$globalData.userInfo;
                 console.log(this.userInfo);
             }
-            //获取收货地址数据
             this.getAddressData();
-            //获取发布闲置商品数据
             this.getIdleItemData();
-            //获取订单数据
             this.getMyOrder();
-            //获取已卖出的闲置商品数据
             this.getMySoldIdle();
-            //获取收藏的闲置商品数据
             this.getMyFavorite();
         },
-        //方法
         methods: {
-            //获取收藏的闲置物品数据
             getMyFavorite(){
                 this.$api.getMyFavorite().then(res=>{
                     console.log('getMyFavorite',res);
-                    //如果后端接口返回的成功请求
                     if (res.status_code === 1){
-                        //遍历返回的数据
                         for (let i = 0; i < res.data.length; i++) {
-                            //解析图片列表
                             let pictureList = JSON.parse(res.data[i].idleItem.pictureList);
-                            //将数据添加到dataList[2]中
                             this.dataList[2].push({
                                 favoriteId:res.data[i].id,
                                 id:res.data[i].idleItem.id,
@@ -314,16 +292,12 @@
                     }
                 })
             },
-            //获取已卖出的闲置商品数据
             getMySoldIdle(){
                 this.$api.getMySoldIdle().then(res=>{
                     if (res.status_code === 1){
                         console.log('getMySoldIdle',res.data);
-                        //遍历返回的数据
                         for (let i = 0; i < res.data.length; i++) {
-                            //解析图片列表
                             let pictureList = JSON.parse(res.data[i].idleItem.pictureList);
-                            //将数据添加到dataList[3]中
                             this.dataList[3].push({
                                 id:res.data[i].id,
                                 imgUrl:pictureList.length > 0 ? pictureList[0] : '',
@@ -337,15 +311,12 @@
                     }
                 })
             },
-            //获取我的订单
             getMyOrder(){
                 this.$api.getMyOrder().then(res=>{
                     if (res.status_code === 1){
                         console.log('getMyOrder',res.data);
-                        //遍历图片列表
                         for (let i = 0; i < res.data.length; i++) {
                             let pictureList = JSON.parse(res.data[i].idleItem.pictureList);
-                            //将数据添加到dataList[4]中
                             this.dataList[4].push({
                                 id:res.data[i].id,
                                 imgUrl:pictureList.length > 0 ? pictureList[0] : '',
@@ -359,19 +330,14 @@
                     }
                 })
             },
-            //获取用户发布的闲置商品数据（包括已上架和下架）
             getIdleItemData() {
                 this.$api.getAllIdleItem().then(res => {
                     console.log(res);
-                    //如果后端返回的成功请求
                     if (res.status_code === 1) {
                         for (let i = 0; i < res.data.length; i++) {
-                            //格式化时间
                             res.data[i].timeStr = res.data[i].releaseTime.substring(0, 10) + " " + res.data[i].releaseTime.substring(11, 19);
-                            //解析闲置商品图片
                             let pictureList = JSON.parse(res.data[i].pictureList);
                             res.data[i].imgUrl = pictureList.length > 0 ? pictureList[0] : '';
-                            //根据闲置商品状态分类：1 --上架，存入dataList[0]；2 --下架，存入this.dataList[1]
                             if (res.data[i].idleStatus === 1) {
                                 this.dataList[0].push(res.data[i]);
                             } else if (res.data[i].idleStatus === 2) {
@@ -381,53 +347,41 @@
                     }
                 })
             },
-            //获取用户的收货地址列表
             getAddressData() {
                 this.$api.getAddress().then(res => {
                     if (res.status_code === 1) {
                         let data = res.data;
-                        //格式化地址文本（省/市/区/详细地址）
                         for (let i = 0; i < data.length; i++) {
                             data[i].detailAddressText = data[i].provinceName + data[i].cityName + data[i].regionName + data[i].detailAddress;
                             data[i].defaultAddress = data[i].defaultFlag ? '默认地址' : '设为默认';
                         }
                         console.log(data);
-                        //更新地址列表
                         this.addressData = data;
                     }
                 })
             },
-            //选项卡切换事件
             handleClick(tab, event) {
-                // console.log(tab, event);
                 console.log(this.activeName);
             },
-            //保存用户昵称
             saveUserNickname() {
-                //禁用昵称输入框
                 this.notUserNicknameEdit = true;
-                //调用API更新昵称
                 this.$api.updateUserPublicInfo({
                     nickname: this.userInfo.nickname
                 }).then(res => {
                     console.log(res);
-                    //同步全局数据
                     this.$globalData.userInfo.nickname = this.userInfo.nickname;
                 })
 
             },
-            //保存新密码
             savePassword() {
                 if (!this.userPassword1 || !this.userPassword2) {
                     this.$message.error('密码为空！');
                 } else if (this.userPassword2 === this.userPassword3) {
-                    //调用API更新密码
                     this.$api.updatePassword({
                         oldPassword: this.userPassword1,
                         newPassword: this.userPassword2
                     }).then(res => {
                         if (res.status_code === 1) {
-                            //退出密码编辑模式
                             this.userPasswordEdit = false;
                             this.$message({
                                 message: '修改成功！',
@@ -445,32 +399,25 @@
                 }
 
             },
-            //关闭个人信息弹窗时重置状态
             finishEdit() {
                 this.notUserNicknameEdit = true;
                 this.userInfoDialogVisible = false;
                 this.userPasswordEdit = false;
             },
-            //处理省市区选择变化事件
             handleAddressChange(value) {
                 console.log(value);
-                //更新地区的省市区字段
                 this.addressInfo.provinceName = value[0];
                 this.addressInfo.cityName = value[1];
                 this.addressInfo.regionName = value[2];
             },
-            //编辑地址（回填表单）
             handleEdit(index, row) {
                 console.log(index, row);
-                //深拷贝地址数据
                 this.addressInfo = JSON.parse(JSON.stringify(row));
-                //设置级联选择器值
                 this.selectedOptions = ['', '', ''];
                 this.selectedOptions[0] = row.provinceName;
                 this.selectedOptions[1] = row.cityName;
                 this.selectedOptions[2] = row.regionName;
             },
-            //删除地址
             handleDelete(index, row) {
                 console.log(index, row);
                 this.$confirm('是否确定删除该地址?', '提示', {
@@ -484,9 +431,7 @@
                                 message: '删除成功！',
                                 type: 'success'
                             });
-                            //从列表中移除
                             this.addressData.splice(index, 1);
-                            //如果删除的是默认地址，设置第一个地址为默认
                             if (row.defaultFlag && this.addressData.length > 0) {
                                 this.addressData[0].defaultFlag = true;
                                 this.addressData[0].defaultAddress = '默认地址';
@@ -505,14 +450,11 @@
                 });
 
             },
-            //设置默认地址
             handleSetDefault(index, row) {
                 console.log(index, row);
                 row.defaultFlag = true;
-                //调用API更新地址
                 this.update(row);
             },
-            //详情跳转，当选择我买或我卖的标签，跳转到订单详情；其余则跳转到闲置商品详情页
             toDetails(activeName, item) {
                 if (activeName === '4'||activeName === '5') {
                     this.$router.push({path: '/order', query: {id: item.id}});
@@ -520,7 +462,6 @@
                     this.$router.push({path: '/details', query: {id: item.id}});
                 }
             },
-            //处理闲置商品操作（下架、删除、取消收藏）
             handle(activeName,item,index) {
                 console.log(activeName,item,index);
                 this.$confirm('是否确认？', '提示', {
@@ -528,35 +469,33 @@
                     cancelButtonText: '取消',
                     type: 'warning'
                 }).then(() => {
-                    //（我发布的商品）下架
                     if(activeName==='1'){
                         this.$api.updateIdleItem({
                             id:item.id,
-                            idleStatus:2  //状态改为下架
+                            idleStatus:2
                         }).then(res=>{
                             console.log(res);
-                            //若后端返回的成功请求
                             if(res.status_code===1){
-                                this.dataList[0].splice(index,1); //从“我发布的”中移除该闲置商品
+                                this.dataList[0].splice(index,1);
                                 item.idleStatus=2;
-                                this.dataList[1].unshift(item);  //添加到“我下架的”中
+                                this.dataList[1].unshift(item);
                             }else {
                                 this.$message.error(res.msg)
                             }
                         });
-                    }else if(activeName==='2'){    //在“我下架的”中选择彻底删除下架商品
+                    }else if(activeName==='2'){
                         this.$api.updateIdleItem({
                             id:item.id,
-                            idleStatus:0  //状态改为删除
+                            idleStatus:0
                         }).then(res=>{
                             console.log(res);
                             if(res.status_code===1){
-                                this.dataList[1].splice(index,1); //从“我下架的”中移除
+                                this.dataList[1].splice(index,1);
                             }else {
                                 this.$message.error(res.msg)
                             }
                         });
-                    }else if(activeName==='3'){  //从“我收藏的”中取消收藏
+                    }else if(activeName==='3'){
                         this.$api.deleteFavorite({
                             id: item.favoriteId
                         }).then(res=>{
@@ -566,7 +505,7 @@
                                     message: '已取消收藏！',
                                     type: 'success'
                                 });
-                                this.dataList[2].splice(index,1); //从“我收藏的”中移除
+                                this.dataList[2].splice(index,1);
                             }else {
                                 this.$message.error(res.msg)
                             }
@@ -577,24 +516,22 @@
                 });
 
             },
-            //头像上传成功回调
             fileHandleSuccess(response, file, fileList) {
                 console.log("file:", response, file, fileList);
                 let imgUrl = response.data;
-                this.imgFileList = []; //清空文件列表
-                this.$api.updateUserPublicInfo({   //更新用户头像
+                this.imgFileList = [];
+                this.$api.updateUserPublicInfo({
                     avatar: imgUrl
                 }).then(res => {
                     console.log(res);
                     this.userInfo.avatar = imgUrl;
-                    this.$globalData.userInfo.avatar = imgUrl; //同步全局数据
+                    this.$globalData.userInfo.avatar = imgUrl;
                 })
             },
-            //更新地址
             update(data) {
                 this.$api.updateAddress(data).then(res => {
                     if (res.status_code === 1) {
-                        this.getAddressData(); //重新加载地址列表
+                        this.getAddressData();
                         this.$message({
                             message: '修改成功！',
                             type: 'success'
@@ -606,13 +543,11 @@
                     this.$message.error('网络异常！')
                 })
             },
-            //保存地址（新增/更新）
             saveAddress() {
                 if (this.addressInfo.id) {
                     console.log('update:', this.addressInfo);
-                    //更新已有地址
                     this.update(this.addressInfo);
-                    this.addressInfo = {  //清空表单
+                    this.addressInfo = {
                         consigneeName: '',
                         consigneePhone: '',
                         provinceName: '',
@@ -622,20 +557,20 @@
                         defaultFlag: false
                     };
                     this.selectedOptions = [];
-                } else {  //新增地址（限制最多5条）
+                } else {
                     if (this.addressData.length >= 5) {
                         this.$message.error('已达到最大地址数量！')
                     } else {
                         console.log(this.addressInfo);
                         this.$api.addAddress(this.addressInfo).then(res => {
                             if (res.status_code === 1) {
-                                this.getAddressData(); //重新加载地址列表
+                                this.getAddressData();
                                 this.$message({
                                     message: '新增成功！',
                                     type: 'success'
                                 });
                                 this.selectedOptions = [];
-                                this.addressInfo = { //清空表单
+                                this.addressInfo = {
                                     consigneeName: '',
                                     consigneePhone: '',
                                     provinceName: '',
@@ -658,131 +593,265 @@
 </script>
 
 <style scoped>
+.user-center-container {
+    background-color: #f5f7fa;
+    min-height: 100vh;
+}
 
-    .user-info-details {
-        display: flex;
-        height: 140px;
-        align-items: center;
-        margin: 20px 40px;
+/* 用户信息卡片 */
+.user-info-container {
+    padding: 20px;
+}
+
+.user-info-card {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin: 20px;
+}
+
+.user-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid #f0f0f0;
+    transition: all 0.3s;
+}
+
+.user-avatar:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.user-info-content {
+    margin-left: 30px;
+    flex: 1;
+}
+
+.user-nickname {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 8px;
+    color: #333;
+}
+
+.user-join-time {
+    font-size: 14px;
+    color: #888;
+    margin: 0 0 16px;
+}
+
+.user-actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* 编辑表单 */
+.edit-form {
+    padding: 0 20px;
+}
+
+.edit-tip {
+    font-size: 14px;
+    margin: 15px 0 5px;
+    color: #666;
+}
+
+/* 商品列表 */
+.idle-container {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.idle-tabs {
+    margin-bottom: 20px;
+}
+
+.idle-list {
+    display: grid;
+    gap: 16px;
+}
+
+.idle-item {
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s;
+}
+
+.idle-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.idle-item-content {
+    display: flex;
+    padding: 16px;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+.idle-image {
+    width: 100px;
+    height: 100px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.idle-info {
+    flex: 1;
+    margin-left: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.idle-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 8px;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.idle-desc {
+    font-size: 14px;
+    color: #666;
+    margin: 0 0 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.idle-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.idle-time {
+    font-size: 12px;
+    color: #999;
+}
+
+.idle-price {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ff4d4f;
+}
+
+.order-status {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #f0f0f0;
+    color: #666;
+}
+
+.idle-actions {
+    display: flex;
+    align-items: center;
+    margin-left: 16px;
+}
+
+/* 地址管理 */
+.address-container {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.address-header {
+    margin-bottom: 24px;
+}
+
+.address-form-container {
+    background: #f9f9f9;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.form-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 16px;
+    color: #333;
+}
+
+.address-form {
+    max-width: 600px;
+}
+
+.address-list-container {
+    background: #f9f9f9;
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.list-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 16px;
+    color: #333;
+}
+
+.address-table {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .user-info-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
     }
-
-    .user-info-details-text {
-        margin-left: 20px;
+    
+    .user-info-content {
+        margin-left: 0;
+        margin-top: 16px;
     }
-
-    .user-info-details-text-nickname {
-        font-size: 26px;
-        font-weight: 600;
-        margin: 10px 0;
+    
+    .user-actions {
+        flex-direction: column;
     }
-
-    .user-info-details-text-time {
-        font-size: 14px;
-        margin-bottom: 10px;
+    
+    .idle-item-content {
+        flex-direction: column;
     }
-
-    .user-info-splace {
-        margin-right: 90px;
+    
+    .idle-info {
+        margin-left: 0;
+        margin-top: 12px;
     }
-
-    .idle-container {
-        padding: 0 20px;
+    
+    .idle-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
     }
-
-    .idle-container-list {
-        min-height: 55vh;
+    
+    .address-form-container,
+    .address-list-container {
+        padding: 16px;
     }
-
-    .idle-container-list-item {
-        border-bottom: 1px solid #eeeeee;
-        cursor: pointer;
+    
+    .form-title,
+    .list-title {
+        font-size: 16px;
     }
-
-    .idle-container-list-item:last-child {
-        border-bottom: none;
-    }
-
-    .idle-container-list-item-detile {
-        height: 120px;
-        display: flex;
-        align-items: center;
-    }
-
-    .idle-container-list-item-text {
-        margin-left: 10px;
-        height: 100px;
-        max-width: 800px;
-    }
-
-    .idle-container-list-title {
-        font-weight: 600;
-        font-size: 18px;
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-    }
-
-    .idle-container-list-idle-details {
-        font-size: 14px;
-        color: #555555;
-        padding-top: 5px;
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-    }
-
-    .idle-container-list-idle-time {
-        font-size: 13px;
-        padding-top: 5px;
-    }
-
-    .idle-prive {
-        font-size: 15px;
-        padding-top: 5px;
-        color: red;
-    }
-
-    .edit-tip {
-        font-size: 14px;
-        margin: 10px 5px;
-    }
-
-    .address-container {
-        padding: 10px 20px;
-    }
-
-    .address-container-back {
-        margin-bottom: 10px;
-    }
-
-    .address-container-add-title {
-        font-size: 15px;
-        color: #409EFF;
-        padding: 10px;
-    }
-
-    .address-container-add-item {
-        margin-bottom: 20px;
-    }
-
-    .demonstration {
-        color: #666666;
-        font-size: 14px;
-        padding: 10px;
-    }
-
-    .address-container-add {
-        padding: 0 200px;
-    }
-
-    .address-container-list {
-        padding: 30px 100px;
-    }
-
-    .idle-item-foot {
-        width: 800px;
-        display: flex;
-        justify-content: space-between;
-    }
-
+}
 </style>
