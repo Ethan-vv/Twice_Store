@@ -2,24 +2,31 @@ import Vue from 'vue';
 import App from './App.vue';
 import router from './router';
 import ElementUI from 'element-ui';
+import axios from 'axios';
 import $ from 'jquery'
 import 'element-ui/lib/theme-chalk/index.css';
 import 'babel-polyfill';
 import api from './api/index.js';
+
+// 配置 axios 基础路径和跨域设置
+axios.defaults.baseURL = 'http://localhost:8080';
+axios.defaults.withCredentials = true; // 允许携带 cookie
+
+Vue.prototype.$http = axios; // 挂载到 Vue 原型上
 Vue.prototype.$api = api;
 
-let globalData={
-    userInfo:{
-        nickname:''
+let globalData = {
+    userInfo: {
+        nickname: ''
     }
 };
-let sta={
-    isLogin:false,
-    adminName:''
+let sta = {
+    isLogin: false,
+    adminName: ''
 };
 Vue.prototype.$sta = sta;
 
-Vue.prototype.$globalData=globalData;
+Vue.prototype.$globalData = globalData;
 
 Vue.config.productionTip = false;
 
@@ -33,24 +40,24 @@ router.beforeEach((to, from, next) => {
     // console.log(to.path,'userInfo:',Vue.prototype.$globalData.userInfo);
     const nickname = Vue.prototype.$globalData.userInfo.nickname;
     if (!nickname
-        &&(to.path === '/me'
-        || to.path === '/message'
-        || to.path === '/release'
-        || to.path === '/order')) {
-        api.getUserInfo().then(res=>{
-           console.log('getUserInfo:',res);
-           if(res.status_code!==1){
-               next('/login');
-           }else {
-               res.data.signInTime=res.data.signInTime.substring(0,10);
-               Vue.prototype.$globalData.userInfo=res.data;
-               next();
-           }
-        }).catch(e=>{
+        && (to.path === '/me'
+            || to.path === '/message'
+            || to.path === '/release'
+            || to.path === '/order')) {
+        api.getUserInfo().then(res => {
+            console.log('getUserInfo:', res);
+            if (res.status_code !== 1) {
+                next('/login');
+            } else {
+                res.data.signInTime = res.data.signInTime.substring(0, 10);
+                Vue.prototype.$globalData.userInfo = res.data;
+                next();
+            }
+        }).catch(e => {
             next('/login');
         });
 
-    }else{
+    } else {
         next();
     }
 });

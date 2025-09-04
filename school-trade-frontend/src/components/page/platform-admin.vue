@@ -1,53 +1,68 @@
 <template>
-    <div style="background-color: #f6f6f6;min-height:100vh;">
-        <el-container>
-            <el-header>
+    <div style="background-color: #f5f7fa; min-height: 100vh; display: flex; flex-direction: column;">
+        <el-container style="flex: 1;">
+            <!-- 顶部导航栏 -->
+            <el-header style="height: 64px; padding: 0; box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);">
                 <div class="header">
                     <div class="app-name">
-                        <router-link to="/platform-admin" >
-                            <span style='color: rgba(67,52,166,0.71)'>后台管理</span>
+                        <router-link to="/platform-admin">
+                            <span style="color: #fff; font-weight: 600;">后台管理系统</span>
                         </router-link>
                     </div>
-                    <span class="app-title">{{admin.nickname}}</span>
-                    <div  class="app-logOut">
-                        <el-button style="margin-right: 100px" type="primary" @click="logout">退出登录</el-button>
+                    <div class="app-title">
+                        <span style="color: #fff;">欢迎您，{{admin.nickname}}</span>
+                    </div>
+                    <div class="app-logOut">
+                        <el-button type="primary" icon="el-icon-switch-button" @click="logout" size="small">退出登录</el-button>
                     </div>
                 </div>
             </el-header>
-            <el-container>
-                <div class="mainBody" background-color="#3a8ee6">
-                    <el-aside >
-                        <el-col :span="24" >
-                            <el-menu
-                                    default-active="1"
-                                    class="el-menu-vertical-demo"
-                                    @select="handleSelect"
-                                    background-color="dodgerblue"
-                                    text-color="#fff"
-                                    active-text-color="#fff">
-                                <el-menu-item index="1">
-                                    <i class="el-icon-goods"></i>
-                                    <span>商品管理</span>
-                                </el-menu-item>
-                                <el-menu-item index="2">
-                                    <i class="el-icon-s-goods"></i>
-                                    <span slot="title">订单管理</span>
-                                </el-menu-item>
-                                <el-menu-item index="3" >
-                                    <i class="el-icon-s-custom"></i>
-                                    <span slot="title">用户管理</span>
-                                </el-menu-item>
-                            </el-menu>
-                        </el-col>
-                    </el-aside>
-                    <el-main>
-                        <IdleGoods v-if="mode == 1"></IdleGoods>
-                        <orderList v-if="mode == 2"></orderList>
-                        <userList v-if="mode == 3"></userList>
-                    </el-main>
-                </div>
+            
+            <el-container style="height: calc(100vh - 64px);">
+                <!-- 侧边栏 -->
+                <el-aside width="220px" style="background-color: #001529; box-shadow: 2px 0 6px rgba(0, 21, 41, 0.35);">
+                    <el-menu
+                        default-active="4"
+                        class="el-menu-vertical-demo"
+                        @select="handleSelect"
+                        background-color="#001529"
+                        text-color="#bfbfbf"
+                        active-text-color="#1890ff"
+                        style="border-right: none;">
+                        <el-menu-item index="4" style="margin: 8px 0;">
+                            <i class="el-icon-odometer" style="color: #1890ff;"></i>
+                            <span slot="title">仪表盘</span>
+                        </el-menu-item>
+                        <el-menu-item index="1" style="margin: 8px 0;">
+                            <i class="el-icon-goods" style="color: #52c41a;"></i>
+                            <span>商品管理</span>
+                        </el-menu-item>
+                        <el-menu-item index="2" style="margin: 8px 0;">
+                            <i class="el-icon-s-goods" style="color: #faad14;"></i>
+                            <span slot="title">订单管理</span>
+                        </el-menu-item>
+                        <el-menu-item index="3" style="margin: 8px 0;">
+                            <i class="el-icon-s-custom" style="color: #f56c6c;"></i>
+                            <span slot="title">用户管理</span>
+                        </el-menu-item>
+                    </el-menu>
+                </el-aside>
+                
+                <!-- 主内容区 -->
+                <el-main style="padding: 20px; background-color: #f0f2f5; overflow: auto;">
+                    <div class="content-wrapper">
+                        <transition name="fade-transform" mode="out-in">
+                            <IdleGoods v-if="mode == 1" key="1"></IdleGoods>
+                            <orderList v-if="mode == 2" key="2"></orderList>
+                            <userList v-if="mode == 3" key="3"></userList>
+                            <Dashboard v-if="mode == 4" key="4"></Dashboard>
+                        </transition>
+                    </div>
+                </el-main>
             </el-container>
         </el-container>
+        
+        <!-- 页脚 -->
         <div class="foot">
             <app-foot></app-foot>
         </div>
@@ -59,6 +74,8 @@
     import IdleGoods from '../common/IdleGoods.vue'
     import orderList from '../common/orderList.vue'
     import userList from '../common/userList.vue'
+    import Dashboard from '../common/Dashboard.vue'
+
     export default {
         name: "platform-admin",
         components: {
@@ -66,10 +83,11 @@
             IdleGoods,
             orderList,
             userList,
+            Dashboard,
         },
         data(){
             return {
-                mode:1, //当前显示的模块，初始值为1（商品管理）
+                mode:4, //当前显示的模块，初始值为4（仪表盘）
                 admin:{ //管理员信息，包括昵称
                     nickname:'管理员',
                 },
@@ -106,71 +124,89 @@
 
 <style scoped>
     .header {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        min-width: 100vw;
-        height: 58px;
-        background: #efe8e8;
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        border-bottom: #eeeeee solid 2px;
-        z-index: 1000;
+        height: 100%;
+        background: linear-gradient(90deg, #1a2b6d 0%, #2a48a9 100%);
+        padding: 0 16px;
     }
+    
     .app-name {
         display: flex;
-        justify-content: center;
         align-items: center;
-        min-width: 10vw;
-        flex: 1;
-        height: 100%;
-        border-right:1px solid #e5e5e5;
-        background-color: #e5e5e5;
-
+        width: 220px;
     }
+    
     .app-name a {
-        color: #efe8e8;
-        font-size: 18px;
-        font-weight: 800;
         text-decoration: none;
-        padding:0 20px;
-    }
-    .app-title {
+        font-size: 18px;
         display: flex;
-        justify-content: center;
-        flex: 8;
-    }
-    .app-logOut{
-        display:flex;
-        flex: 1;
-        justify-content: flex-end;
         align-items: center;
     }
-    .mainBody {
-        display: flex;
-        width: 100%;
-    }
-    aside {
+    
+    .app-title {
         flex: 1;
-        box-sizing:content-box;
-        min-width: 10vw;
-        min-height:calc(100vh - 120px);
-        background-color: rgb(255, 255, 255);
-        border-bottom: 1px solid #e5e5e5;
-        border-right: 1px solid #e5e5e5;
-
+        text-align: center;
+        font-size: 16px;
+        font-weight: 500;
     }
-    main {
-        flex: 9;
+    
+    .app-logOut {
+        display: flex;
+        justify-content: flex-end;
+        width: 220px;
     }
+    
+    .content-wrapper {
+        background: #fff;
+        border-radius: 4px;
+        box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+        padding: 16px;
+        min-height: calc(100vh - 164px);
+    }
+    
     .foot {
-        position: absolute;
-        left: 0;
-        bottom: 0;
-        width: 100%;
-        height: 58px;
-        background-color: #ffffff;
+        background-color: #001529;
+        color: rgba(255, 255, 255, 0.65);
+        padding: 0;
+        text-align: center;
+        height: 48px;
+        line-height: 48px;
+    }
+    
+    /* 过渡动画 */
+    .fade-transform-leave-active,
+    .fade-transform-enter-active {
+        transition: all 0.3s;
+    }
+    
+    .fade-transform-enter {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    
+    .fade-transform-leave-to {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    
+    /* 菜单项悬停效果 */
+    .el-menu-item {
+        border-radius: 4px;
+        margin: 4px 8px;
+        width: auto;
+    }
+    
+    .el-menu-item:hover {
+        background-color: #1890ff !important;
+        color: #fff !important;
+    }
+    
+    .el-menu-item:hover i {
+        color: #fff !important;
+    }
+    
+    .el-menu-item.is-active {
+        background-color: #ecf5ff !important;
     }
 </style>

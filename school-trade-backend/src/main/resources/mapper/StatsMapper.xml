@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shanzhu.st.mapper.StatsMapper">
+
+  <select id="countTotalUsers" resultType="java.lang.Long">
+    SELECT COUNT(*) FROM sh_user
+  </select>
+
+  <select id="countTodayNewUsers" resultType="java.lang.Long">
+    SELECT COUNT(*) FROM sh_user
+    WHERE DATE(sign_in_time) = CURDATE()
+  </select>
+
+  <select id="countTotalItems" resultType="java.lang.Long">
+    SELECT COUNT(*) FROM sh_idle_item WHERE idle_status != 0
+  </select>
+
+  <select id="countTotalOrders" resultType="java.lang.Long">
+    SELECT COUNT(*) FROM sh_order
+  </select>
+
+  <select id="sumTotalTransactionAmount" resultType="java.math.BigDecimal">
+    SELECT SUM(order_price) FROM sh_order WHERE payment_status = 1
+  </select>
+
+  <select id="sumTodayTransactionAmount" resultType="java.math.BigDecimal">
+    SELECT SUM(order_price) FROM sh_order
+    WHERE payment_status = 1 AND DATE(payment_time) = CURDATE()
+  </select>
+
+  <select id="getRecent7DaysTransactionData" resultType="java.util.Map">
+    SELECT
+      DATE(payment_time) as date,
+      COUNT(*) as orderCount,
+      SUM(order_price) as totalAmount
+    FROM sh_order
+    WHERE payment_status = 1
+      AND payment_time >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
+    GROUP BY DATE(payment_time)
+    ORDER BY date
+  </select>
+
+  <select id="getCategoryStatistics" resultType="java.util.Map">
+    SELECT
+      idle_label as categoryId,
+      COUNT(*) as itemCount,
+      CASE idle_label
+        WHEN 1 THEN '图书资料'
+        WHEN 2 THEN '数码产品'
+        WHEN 3 THEN '服装鞋帽'
+        WHEN 4 THEN '生活用品'
+        WHEN 5 THEN '运动器材'
+        WHEN 6 THEN '其他'
+        ELSE '未知'
+        END as categoryName
+    FROM sh_idle_item
+    WHERE idle_status = 1
+    GROUP BY idle_label
+  </select>
+
+</mapper>
