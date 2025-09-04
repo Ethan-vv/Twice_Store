@@ -1,56 +1,61 @@
 <template>
-    <div>
+    <div class="idle-market">
         <app-head :searchInput="searchValue"></app-head>
         <app-body>
-            <div style="min-height: 85vh;">
-                <div style="margin: 0 20px;padding-top: 20px;">
-                    <div style="text-align: center;color: #555555;padding: 20px;" v-if="idleList.length===0">暂无匹配的二手物品</div>
-                    <el-row :gutter="30">
-                        <el-col :span="6" v-for="(idle,index) in idleList">
+            <div class="market-container">
+                <div style="text-align: center;color: #555555;padding: 20px;" v-if="idleList.length===0">暂无匹配的二手物品</div>
+                <div class="idle-items">
+                    <el-row :gutter="20">
+                        <el-col :span="6" v-for="(idle,index) in idleList" :key="index">
                             <div class="idle-card" @click="toDetails(idle)">
-                                <el-image
-                                        style="width: 100%; height: 160px"
-                                        :src="idle.imgUrl"
-                                        fit="contain">
-                                    <div slot="error" class="image-slot">
-                                        <i class="el-icon-picture-outline">无图</i>
-                                    </div>
-                                </el-image>
-                                <div class="idle-title">
-                                    {{idle.idleName}}
-                                </div>
-                                <el-row style="margin: 5px 10px;">
-                                    <el-col :span="12">
-                                        <div class="idle-prive">￥{{idle.idlePrice}}</div>
-                                    </el-col>
-                                    <el-col :span="12">
-                                        <div class="idle-place">{{idle.idlePlace}}</div>
-                                    </el-col>
-                                </el-row>
-                                <div class="idle-time">{{idle.timeStr}}</div>
-                                <div class="user-info">
+                                <div class="card-image">
                                     <el-image
-                                            style="width: 30px; height: 30px"
-                                            :src="idle.user.avatar"
-                                            fit="contain">
-                                        <div slot="error" class="image-slot">
-                                            <i class="el-icon-picture-outline">无图</i>
+                                        :src="idle.imgUrl"
+                                        fit="cover"
+                                        class="idle-image"
+                                    >
+                                        <div slot="error" class="image-error">
+                                            <i class="el-icon-picture-outline"></i>
+                                            <span>暂无图片</span>
+                                        </div>
+                                        <div slot="placeholder" class="image-loading">
+                                            <i class="el-icon-loading"></i>
                                         </div>
                                     </el-image>
-                                    <div class="user-nickname">{{idle.user.nickname}}</div>
+                                </div>
+                                <div class="card-content">
+                                    <div class="idle-title">{{idle.idleName}}</div>
+                                    <div class="price-section">
+                                        <span class="price">￥{{idle.idlePrice}}</span>
+                                        <span class="location">
+                                            <i class="el-icon-location-outline"></i>
+                                            {{idle.idlePlace}}
+                                        </span>
+                                    </div>
+                                    <div class="seller-info">
+                                        <el-avatar 
+                                            :size="24" 
+                                            :src="idle.user.avatar"
+                                            class="seller-avatar"
+                                        >{{idle.user.nickname ? idle.user.nickname[0] : 'U'}}</el-avatar>
+                                        <span class="seller-name">{{idle.user.nickname}}</span>
+                                    </div>
                                 </div>
                             </div>
                         </el-col>
                     </el-row>
                 </div>
-                <div class="fenye">
+
+                <!-- 分页 -->
+                <div class="pagination">
                     <el-pagination
-                            background
-                            @current-change="handleCurrentChange"
-                            :current-page.sync="currentPage"
-                            :page-size="8"
-                            layout="prev, pager, next, jumper"
-                            :total="totalItem">
+                        background
+                        @current-change="handleCurrentChange"
+                        :current-page.sync="currentPage"
+                        :page-size="8"
+                        layout="prev, pager, next, jumper"
+                        :total="totalItem"
+                    >
                     </el-pagination>
                 </div>
             </div>
@@ -79,68 +84,49 @@
                 totalItem:1
             };
         },
-        //组件创建时执行的钩子函数
         created() {
-            //调用搜索闲置商品的方法，初始页码为1
             this.findIdleTiem(1, this.$route.query.searchValue);
-            //获取路由中的搜索值
             this.searchValue = this.$route.query.searchValue;
         },
-        //监听路由变化
         watch: {
             $route(to, from) {
-                //更新搜索值
                 this.searchValue = to.query.searchValue;
-                //调用搜索闲置商品的方法，根据新的页码和搜索值查询
                 this.findIdleTiem(to.query.page, to.query.searchValue);
             }
         },
         methods: {
-            //搜索闲置商品的方法
             findIdleTiem(page, findValue) {
-                //调用API接口进行搜索
+                const loading = this.$loading({
+                    lock: true,
+                    text: '加载数据中',
+                    spinner: 'el-icon-loading',
+                    background: 'rgba(0, 0, 0, 0.5)'
+                });
+                
                 this.$api.findIdleTiem({
                     page: page,
                     nums: 8,
                     findValue: findValue
                 }).then(res => {
-                    //打印响应结果
-                    console.log(res);
-                    //获取响应中的商品列表
                     let list = res.data.list;
-                    //遍历商品列表，处理时间和图片信息
-                    for (let i = 0; i < list.length; i++) {
-                        //格式化发布时间
-                        list[i].timeStr = list[i].releaseTime.substring(0, 10) + " " + list[i].releaseTime.substring(11, 19);
-                        //解析图片列表
-                        let pictureList = JSON.parse(list[i].pictureList);
-                        //获取第一张图片的URL
-                        list[i].imgUrl = pictureList.length > 0 ? pictureList[0] : '';
-                    }
-                    //更新闲置商品列表
+                    list.forEach(item => {
+                        item.timeStr = item.releaseTime.substring(0, 10) + " " + item.releaseTime.substring(11, 19);
+                        let pictureList = JSON.parse(item.pictureList);
+                        item.imgUrl = pictureList.length > 0 ? pictureList[0] : '';
+                    });
                     this.idleList = list;
-                    //更新总商品数量
-                    this.totalItem=res.data.count;
+                    this.totalItem = res.data.count;
                 }).catch(e => {
-                    //打印错误信息
-                    console.log(e)
-                })
+                    this.$message.error('加载数据失败');
+                    console.error(e);
+                }).finally(() => {
+                    loading.close();
+                });
             },
-            //处理标签点击事件
-            handleClick(tab, event) {
-                console.log(tab, event);
-                console.log(this.labelName)
-            },
-            //处理页码变化事件
             handleCurrentChange(val) {
-                //打印当前页码
-                console.log(`当前页: ${val}`);
-                //替换路由，更新页码和搜索值
                 this.$router.replace({query: {page: val, searchValue: this.searchValue}});
             },
-            //跳转到详情页的方法
             toDetails(idle) {
-                //跳转到详情页，并传递商品ID
                 this.$router.push({path: '/details', query: {id: idle.id}});
             }
         }
@@ -148,60 +134,176 @@
 </script>
 
 <style scoped>
+.idle-market {
+    background-color: #f5f7fa;
+    min-height: 100vh;
+}
+
+.market-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.idle-items {
+    margin: 20px 0;
+}
+
+.idle-card {
+    background: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.idle-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.card-image {
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+}
+
+.idle-image {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s;
+}
+
+.idle-card:hover .idle-image {
+    transform: scale(1.05);
+}
+
+.image-error, .image-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: #f5f7fa;
+    color: #909399;
+}
+
+.image-error i, .image-loading i {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.image-loading i {
+    color: #409EFF;
+    animation: rotating 2s linear infinite;
+}
+
+@keyframes rotating {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.card-content {
+    padding: 12px;
+}
+
+.idle-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    height: 44px;
+    line-height: 22px;
+    transition: color 0.3s;
+}
+
+.idle-card:hover .idle-title {
+    color: #409EFF;
+}
+
+.price-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 8px 0;
+}
+
+.price {
+    color: #ff0036;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.location {
+    font-size: 12px;
+    color: #999;
+    display: flex;
+    align-items: center;
+}
+
+.location i {
+    margin-right: 3px;
+}
+
+.seller-info {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    font-size: 12px;
+    color: #666;
+    padding-top: 8px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.seller-avatar {
+    margin-right: 5px;
+}
+
+.seller-name {
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pagination {
+    margin-top: 20px;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .market-container {
+        padding: 10px;
+    }
+    
     .idle-card {
-        height: 300px;
-        border: #eeeeee solid 1px;
         margin-bottom: 15px;
-        cursor: pointer;
     }
-
-    .fenye {
-        display: flex;
-        justify-content: center;
-        height: 60px;
-        align-items: center;
+    
+    .card-image {
+        height: 140px;
     }
-
+    
+    .card-content {
+        padding: 8px;
+    }
+    
     .idle-title {
-        font-size: 18px;
-        font-weight: 600;
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-        margin: 10px;
+        font-size: 14px;
+        height: 36px;
+        line-height: 18px;
     }
-
-    .idle-prive {
+    
+    .price {
         font-size: 16px;
-        color: red;
     }
-
-    .idle-place {
-        font-size: 13px;
-        color: #666666;
-        float: right;
-        padding-right: 20px;
-
-    }
-
-    .idle-time {
-        color: #666666;
-        font-size: 12px;
-        margin: 0 10px;
-    }
-
-    .user-nickname {
-        color: #999999;
-        font-size: 12px;
-        display: flex;
-        align-items: center;
-        height: 30px;
-        padding-left: 10px;
-    }
-
-    .user-info {
-        padding: 5px 10px;
-        height: 30px;
-        display: flex;
-    }
+}
 </style>
