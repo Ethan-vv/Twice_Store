@@ -392,13 +392,16 @@
     .idle-details-container {
         min-height: 85vh;
         padding: 20px;
-        background-color: #f5f7fa;
+        background-color: #1a1a1a;
+        color: #e0e0e0;
     }
 
     .details-card, .message-card {
         border-radius: 12px;
         margin-bottom: 20px;
-        border: none;
+        border: 1px solid #3a3a3a;
+        background-color: #2d2d2d;
+        color: #e0e0e0;
     }
 
     .details-header {
@@ -421,12 +424,12 @@
         font-weight: 600;
         font-size: 18px;
         margin-bottom: 5px;
-        color: #303133;
+        color: #e0e0e0;
     }
 
     .details-header-user-info-time {
         font-size: 14px;
-        color: #909399;
+        color: #aaa;
         margin-bottom: 8px;
     }
 
@@ -438,7 +441,7 @@
     }
 
     .price-tag {
-        color: #ff5000;
+        color: #ff6b6b;
         font-size: 28px;
         font-weight: bold;
     }
@@ -450,9 +453,9 @@
     }
 
     .off-shelf {
-        background-color: #fef0f0;
+        background-color: #3a2e2e;
         color: #f56c6c;
-        border: 1px solid #fde2e2;
+        border: 1px solid #4d3535;
     }
 
     .details-info {
@@ -463,7 +466,7 @@
         font-size: 24px;
         font-weight: 700;
         margin-bottom: 15px;
-        color: #303133;
+        color: #e0e0e0;
         line-height: 1.4;
     }
 
@@ -475,7 +478,7 @@
 
     .details-info-main {
         font-size: 16px;
-        color: #606266;
+        color: #ccc;
         line-height: 1.8;
         margin-bottom: 25px;
     }
@@ -500,7 +503,7 @@
         font-size: 20px;
         font-weight: 600;
         margin-bottom: 20px;
-        color: #303133;
+        color: #e0e0e0;
         display: flex;
         align-items: center;
         gap: 8px;
@@ -522,7 +525,7 @@
     }
 
     .message-list {
-        border-top: 1px solid #ebeef5;
+        border-top: 1px solid #3a3a3a;
     }
 
     .message-container-list {
@@ -530,7 +533,7 @@
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
-        border-bottom: 1px solid #ebeef5;
+        border-bottom: 1px solid #3a3a3a;
     }
 
     .message-container-list:last-child {
@@ -551,18 +554,18 @@
         font-weight: 600;
         font-size: 16px;
         margin-bottom: 8px;
-        color: #303133;
+        color: #e0e0e0;
     }
 
     .reply-hint {
         font-weight: normal;
         font-size: 14px;
-        color: #909399;
+        color: #aaa;
     }
 
     .message-content {
         font-size: 15px;
-        color: #606266;
+        color: #ccc;
         line-height: 1.6;
         margin-bottom: 10px;
     }
@@ -581,7 +584,7 @@
     .empty-message {
         text-align: center;
         padding: 40px 0;
-        color: #c0c4cc;
+        color: #666;
     }
 
     .empty-message i {
@@ -592,6 +595,143 @@
 
     .empty-message p {
         font-size: 16px;
+    }
+
+    /* 深色主题的 Element UI 组件样式 */
+    ::v-deep .el-card {
+        background-color: #2d2d2d;
+        border: 1px solid #3a3a3a;
+        color: #e0e0e0;
+    }
+
+    ::v-deep .el-card__header {
+        border-bottom: 1px solid #3a3a3a;
+        background-color: #2d2d2d;
+        color: #e0e0e0;
+    }
+
+    ::v-deep .el-divider {
+        background-color: #3a3a3a;
+    }
+
+    ::v-deep .el-tag {
+        background-color: #333;
+        border-color: #444;
+        color: #ccc;
+    }
+
+    ::v-deep .el-tag--info {
+        background-color: #333;
+        border-color: #444;
+        color: #aaa;
+    }
+
+    ::v-deep .el-tag--success {
+        background-color: #2d402d;
+        border-color: #3d5a3d;
+        color: #67c23a;
+    }
+
+    ::v-deep .el-tag--danger {
+        background-color: #3a2e2e;
+        border-color: #4d3535;
+        color: #f56c6c;
+    }
+
+    ::v-deep .el-textarea__inner {
+        background-color: #3a3a3a;
+        border: 1px solid #444;
+        color: #e0e0e0;
+    }
+
+    ::v-deep .el-textarea__inner:focus {
+        border-color: #409EFF;
+    }
+
+    ::v-deep .el-input__count {
+        color: #aaa;
+        background: transparent;
+    }
+
+    ::v-deep .el-alert {
+        background-color: #333;
+        border: 1px solid #444;
+        color: #e0e0e0;
+    }
+
+    ::v-deep .el-alert__title {
+        color: #e0e0e0;
+    }
+
+    ::v-deep .el-alert__closebtn {
+        color: #909399;
+    }
+
+    ::v-deep .el-button {
+        background-color: #333;
+        border: 1px solid #444;
+        color: #e0e0e0;
+    }
+
+    ::v-deep .el-button--primary {
+        background-color: #409EFF;
+        border-color: #409EFF;
+        color: white;
+    }
+
+    ::v-deep .el-button--danger {
+        background-color: #ff5000;
+        border-color: #ff5000;
+        color: white;
+    }
+
+    ::v-deep .el-button--success {
+        background-color: #67c23a;
+        border-color: #67c23a;
+        color: white;
+    }
+
+    ::v-deep .el-button--warning {
+        background-color: #e6a23c;
+        border-color: #e6a23c;
+        color: white;
+    }
+
+    ::v-deep .el-button--primary.is-plain {
+        background-color: transparent;
+        border-color: #409EFF;
+        color: #409EFF;
+    }
+
+    ::v-deep .el-button--danger.is-plain {
+        background-color: transparent;
+        border-color: #ff5000;
+        color: #ff5000;
+    }
+
+    ::v-deep .el-button--success.is-plain {
+        background-color: transparent;
+        border-color: #67c23a;
+        color: #67c23a;
+    }
+
+    ::v-deep .el-button--warning.is-plain {
+        background-color: transparent;
+        border-color: #e6a23c;
+        color: #e6a23c;
+    }
+
+    ::v-deep .el-image {
+        background-color: #222;
+    }
+
+    ::v-deep .el-image__placeholder {
+        background-color: #222;
+    }
+
+    ::v-deep .el-image__error {
+        background-color: #222;
+        color: #909399;
     }
 
     /* 响应式设计 */

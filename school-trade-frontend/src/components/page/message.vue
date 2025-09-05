@@ -117,7 +117,7 @@
 
 <style scoped>
     .message-wrapper {
-        background-color: #f5f7fa;
+        background-color: #1a1a1a;
         min-height: 100vh;
     }
     
@@ -125,9 +125,10 @@
         max-width: 900px;
         margin: 0 auto;
         padding: 20px;
-        background: #fff;
+        background: #2d2d2d;
         border-radius: 8px;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        border: 1px solid #3a3a3a;
     }
     
     .message-header {
@@ -135,19 +136,19 @@
         justify-content: space-between;
         align-items: center;
         padding-bottom: 15px;
-        border-bottom: 1px solid #ebeef5;
+        border-bottom: 1px solid #3a3a3a;
         margin-bottom: 15px;
     }
     
     .message-header h2 {
         font-size: 20px;
-        color: #303133;
+        color: #e0e0e0;
         margin: 0;
     }
     
     .message-count {
         font-size: 14px;
-        color: #909399;
+        color: #aaa;
     }
     
     .empty-message {
@@ -159,7 +160,7 @@
         display: inline-flex;
         flex-direction: column;
         align-items: center;
-        color: #c0c4cc;
+        color: #555;
     }
     
     .empty-content i {
@@ -167,20 +168,24 @@
         margin-bottom: 10px;
     }
     
+    .empty-content p {
+        color: #777;
+    }
+    
     .message-item {
         display: flex;
         padding: 15px;
         margin-bottom: 10px;
         border-radius: 6px;
-        background: #fff;
+        background: #333;
         cursor: pointer;
         transition: all 0.2s;
-        border: 1px solid #ebeef5;
+        border: 1px solid #3a3a3a;
     }
     
     .message-item:hover, .active-item {
-        background-color: #f5f9ff;
-        border-color: #d9ecff;
+        background-color: #3a3a3a;
+        border-color: #409EFF;
     }
     
     .message-avatar {
@@ -193,8 +198,8 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        background: #f5f7fa;
-        color: #c0c4cc;
+        background: #222;
+        color: #666;
         font-size: 20px;
         border-radius: 50%;
     }
@@ -214,7 +219,7 @@
     .nickname {
         font-size: 16px;
         font-weight: 600;
-        color: #303133;
+        color: #e0e0e0;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -222,14 +227,14 @@
     
     .time {
         font-size: 12px;
-        color: #909399;
+        color: #aaa;
         margin-left: 10px;
         white-space: nowrap;
     }
     
     .message-text {
         font-size: 14px;
-        color: #606266;
+        color: #ccc;
         margin-bottom: 8px;
         line-height: 1.5;
         word-break: break-all;
@@ -237,7 +242,7 @@
     
     .idle-info {
         font-size: 13px;
-        color: #909399;
+        color: #999;
     }
     
     .idle-title {
@@ -257,8 +262,8 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        background: #f5f7fa;
-        color: #c0c4cc;
+        background: #222;
+        color: #666;
         font-size: 20px;
     }
     

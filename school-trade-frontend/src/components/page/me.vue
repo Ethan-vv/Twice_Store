@@ -594,8 +594,9 @@
 
 <style scoped>
 .user-center-container {
-    background-color: #f5f7fa;
+    background-color: #1a1a1a;
     min-height: 100vh;
+    color: #e0e0e0;
 }
 
 /* 用户信息卡片 */
@@ -606,24 +607,25 @@
 .user-info-card {
     display: flex;
     align-items: center;
-    background: #fff;
+    background: #2d2d2d;
     border-radius: 12px;
     padding: 24px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     margin: 20px;
+    border: 1px solid #3a3a3a;
 }
 
 .user-avatar {
     width: 120px;
     height: 120px;
     border-radius: 50%;
-    border: 3px solid #f0f0f0;
+    border: 3px solid #3a3a3a;
     transition: all 0.3s;
 }
 
 .user-avatar:hover {
     transform: scale(1.05);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
 
 .user-info-content {
@@ -635,12 +637,12 @@
     font-size: 24px;
     font-weight: 600;
     margin: 0 0 8px;
-    color: #333;
+    color: #e0e0e0;
 }
 
 .user-join-time {
     font-size: 14px;
-    color: #888;
+    color: #aaa;
     margin: 0 0 16px;
 }
 
@@ -657,16 +659,17 @@
 .edit-tip {
     font-size: 14px;
     margin: 15px 0 5px;
-    color: #666;
+    color: #bbb;
 }
 
 /* 商品列表 */
 .idle-container {
-    background: #fff;
+    background: #2d2d2d;
     border-radius: 12px;
     padding: 20px;
     margin: 20px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border: 1px solid #3a3a3a;
 }
 
 .idle-tabs {
@@ -686,13 +689,13 @@
 
 .idle-item:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
 }
 
 .idle-item-content {
     display: flex;
     padding: 16px;
-    background: #f9f9f9;
+    background: #333;
     border-radius: 8px;
 }
 
@@ -715,7 +718,7 @@
     font-size: 16px;
     font-weight: 600;
     margin: 0 0 8px;
-    color: #333;
+    color: #e0e0e0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -723,7 +726,7 @@
 
 .idle-desc {
     font-size: 14px;
-    color: #666;
+    color: #ccc;
     margin: 0 0 8px;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -745,15 +748,15 @@
 .idle-price {
     font-size: 16px;
     font-weight: 600;
-    color: #ff4d4f;
+    color: #ff6b6b;
 }
 
 .order-status {
     font-size: 12px;
     padding: 2px 8px;
     border-radius: 4px;
-    background: #f0f0f0;
-    color: #666;
+    background: #3a3a3a;
+    color: #ccc;
 }
 
 .idle-actions {
@@ -764,11 +767,13 @@
 
 /* 地址管理 */
 .address-container {
-    background: #fff;
+    background: #2d2d2d;
     border-radius: 12px;
     padding: 24px;
     margin: 20px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border: 1px solid #3a3a3a;
+    color: #e0e0e0;
 }
 
 .address-header {
@@ -776,17 +781,18 @@
 }
 
 .address-form-container {
-    background: #f9f9f9;
+    background: #333;
     border-radius: 8px;
     padding: 24px;
     margin-bottom: 24px;
+    border: 1px solid #3a3a3a;
 }
 
 .form-title {
     font-size: 18px;
     font-weight: 600;
     margin: 0 0 16px;
-    color: #333;
+    color: #e0e0e0;
 }
 
 .address-form {
@@ -794,22 +800,261 @@
 }
 
 .address-list-container {
-    background: #f9f9f9;
+    background: #333;
     border-radius: 8px;
     padding: 24px;
+    border: 1px solid #3a3a3a;
 }
 
 .list-title {
     font-size: 18px;
     font-weight: 600;
     margin: 0 0 16px;
-    color: #333;
+    color: #e0e0e0;
 }
 
 .address-table {
     width: 100%;
     border-radius: 8px;
     overflow: hidden;
+}
+
+/* 深色主题的 Element UI 组件样式 */
+::v-deep .el-upload {
+    border: none;
+}
+
+::v-deep .el-dialog {
+    background-color: #2d2d2d;
+    border: 1px solid #3a3a3a;
+}
+
+::v-deep .el-dialog__title {
+    color: #e0e0e0;
+}
+
+::v-deep .el-dialog__header {
+    border-bottom: 1px solid #3a3a3a;
+}
+
+::v-deep .el-dialog__headerbtn .el-dialog__close {
+    color: #909399;
+}
+
+::v-deep .el-dialog__headerbtn .el-dialog__close:hover {
+    color: #409EFF;
+}
+
+::v-deep .el-dialog__body {
+    color: #e0e0e0;
+    padding: 20px;
+}
+
+::v-deep .el-dialog__footer {
+    border-top: 1px solid #3a3a3a;
+}
+
+::v-deep .el-input__inner {
+    background-color: #3a3a3a;
+    border: 1px solid #444;
+    color: #e0e0e0;
+}
+
+::v-deep .el-input__inner:focus {
+    border-color: #409EFF;
+}
+
+::v-deep .el-textarea__inner {
+    background-color: #3a3a3a;
+    border: 1px solid #444;
+    color: #e0e0e0;
+}
+
+::v-deep .el-textarea__inner:focus {
+    border-color: #409EFF;
+}
+
+::v-deep .el-input__count {
+    color: #aaa;
+    background: transparent;
+}
+
+::v-deep .el-button {
+    background-color: #333;
+    border: 1px solid #444;
+    color: #e0e0e0;
+}
+
+::v-deep .el-button--primary {
+    background-color: #409EFF;
+    border-color: #409EFF;
+    color: white;
+}
+
+::v-deep .el-button--primary:hover {
+    background-color: #66b1ff;
+    border-color: #66b1ff;
+}
+
+::v-deep .el-button--danger {
+    background-color: #ff5000;
+    border-color: #ff5000;
+    color: white;
+}
+
+::v-deep .el-button--danger:hover {
+    background-color: #ff6633;
+    border-color: #ff6633;
+}
+
+::v-deep .el-button--warning {
+    background-color: #e6a23c;
+    border-color: #e6a23c;
+    color: white;
+}
+
+::v-deep .el-button--warning:hover {
+    background-color: #ebb563;
+    border-color: #ebb563;
+}
+
+::v-deep .el-button--primary.is-plain {
+    background-color: transparent;
+    border-color: #409EFF;
+    color: #409EFF;
+}
+
+::v-deep .el-button--primary.is-plain:hover {
+    background-color: #409EFF;
+    color: white;
+}
+
+::v-deep .el-button--danger.is-plain {
+    background-color: transparent;
+    border-color: #ff5000;
+    color: #ff5000;
+}
+
+::v-deep .el-button--danger.is-plain:hover {
+    background-color: #ff5000;
+    color: white;
+}
+
+::v-deep .el-tabs__nav-wrap::after {
+    display: none;
+}
+
+::v-deep .el-tabs--card>.el-tabs__header {
+    border-bottom: 1px solid #3a3a3a;
+    background-color: #2d2d2d;
+}
+
+::v-deep .el-tabs--card>.el-tabs__header .el-tabs__nav {
+    border: 1px solid #3a3a3a;
+}
+
+::v-deep .el-tabs--card>.el-tabs__header .el-tabs__item {
+    border-right: 1px solid #3a3a3a;
+    background-color: #2d2d2d;
+    color: #ccc;
+}
+
+::v-deep .el-tabs--card>.el-tabs__header .el-tabs__item.is-active {
+    background-color: #3a3a3a;
+    color: #409EFF;
+    border-bottom-color: #3a3a3a;
+}
+
+::v-deep .el-tabs__active-bar {
+    background-color: #409EFF;
+}
+
+::v-deep .el-table {
+    background-color: #333;
+    color: #e0e0e0;
+}
+
+::v-deep .el-table th {
+    background-color: #3a3a3a;
+    color: #e0e0e0;
+}
+
+::v-deep .el-table td {
+    background-color: #333;
+    color: #e0e0e0;
+}
+
+::v-deep .el-table tr {
+    background-color: #333;
+}
+
+::v-deep .el-table--striped .el-table__body tr.el-table__row--striped td {
+    background-color: #3a3a3a;
+}
+
+::v-deep .el-table__body tr:hover > td {
+    background-color: #444;
+}
+
+::v-deep .el-table__border {
+    border: 1px solid #444;
+}
+
+::v-deep .el-table__header-wrapper {
+    border-bottom: 1px solid #444;
+}
+
+::v-deep .el-checkbox__input.is-checked .el-checkbox__inner {
+    background-color: #409EFF;
+    border-color: #409EFF;
+}
+
+::v-deep .el-checkbox__input.is-checked + .el-checkbox__label {
+    color: #409EFF;
+}
+
+::v-deep .el-checkbox__inner {
+    background-color: #3a3a3a;
+    border: 1px solid #444;
+}
+
+::v-deep .el-checkbox__inner:hover {
+    border-color: #409EFF;
+}
+
+::v-deep .el-checkbox__label {
+    color: #e0e0e0;
+}
+
+::v-deep .el-cascader .el-input .el-input__inner {
+    background-color: #3a3a3a;
+    border: 1px solid #444;
+    color: #e0e0e0;
+}
+
+::v-deep .el-page-header {
+    color: #e0e0e0;
+}
+
+::v-deep .el-page-header__content {
+    color: #e0e0e0;
+}
+
+::v-deep .el-page-header__title {
+    color: #909399;
+}
+
+::v-deep .el-image {
+    background-color: #222;
+}
+
+::v-deep .el-image__placeholder {
+    background-color: #222;
+}
+
+::v-deep .el-image__error {
+    background-color: #222;
+    color: #909399;
 }
 
 /* 响应式设计 */

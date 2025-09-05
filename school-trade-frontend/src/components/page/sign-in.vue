@@ -3,7 +3,7 @@
         <el-card class="box-card">
             <div class="sign-in-body">
                 <div class="sign-in-title">
-                    <img src="../../assets/syslogo.jpg" style="height: 140px;width: 140px;position: relative; top: 8px;right: 6px">
+                    <img src="../../assets/platformlogo.png" style="height: 140px;width: 140px;position: relative; top: 8px;right: 6px">
                     <br>
                     <span style='color: #e75c09'>账号注册</span>
                 </div>

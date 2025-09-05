@@ -3,7 +3,7 @@
         <app-head></app-head>
         <app-body>
             <div class="market-container">
-                <!-- 分类标签页 - 移除了底部白线 -->
+                <!-- 分类标签页 - 深色主题 -->
                 <div class="category-tabs">
                     <el-tabs 
                         v-model="labelName" 
@@ -117,7 +117,7 @@
                     lock: true,
                     text: '加载数据中',
                     spinner: 'el-icon-loading',
-                    background: 'rgba(0, 0, 0, 0.5)'
+                    background: 'rgba(0, 0, 0, 0.7)'
                 });
                 
                 const apiCall = this.labelName > 0 
@@ -162,8 +162,9 @@
 
 <style scoped>
 .idle-market {
-    background-color: #f5f7fa;
+    background-color: #1a1a1a;
     min-height: 100vh;
+    color: #e0e0e0;
 }
 
 .market-container {
@@ -176,13 +177,34 @@
     margin-bottom: 20px;
 }
 
-/* 移除分类标签下方的白线 */
-.category-tabs .el-tabs__nav-wrap::after {
+/* 深色主题的标签页样式 */
+.category-tabs ::v-deep .el-tabs__nav-wrap::after {
     display: none !important;
 }
 
-.category-tabs .el-tabs--card>.el-tabs__header {
-    border-bottom: none;
+.category-tabs ::v-deep .el-tabs--card>.el-tabs__header {
+    border-bottom: 1px solid #333;
+    background-color: #2d2d2d;
+}
+
+.category-tabs ::v-deep .el-tabs--card>.el-tabs__header .el-tabs__nav {
+    border: 1px solid #333;
+}
+
+.category-tabs ::v-deep .el-tabs--card>.el-tabs__header .el-tabs__item {
+    border-right: 1px solid #333;
+    background-color: #2d2d2d;
+    color: #ccc;
+}
+
+.category-tabs ::v-deep .el-tabs--card>.el-tabs__header .el-tabs__item.is-active {
+    background-color: #3a3a3a;
+    color: #409EFF;
+    border-bottom-color: #3a3a3a;
+}
+
+.category-tabs ::v-deep .el-tabs__active-bar {
+    background-color: #409EFF;
 }
 
 .idle-items {
@@ -190,18 +212,20 @@
 }
 
 .idle-card {
-    background: #fff;
-    border-radius: 4px;
+    background: #2d2d2d;
+    border-radius: 8px;
     overflow: hidden;
     margin-bottom: 20px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     transition: all 0.3s ease;
     cursor: pointer;
+    border: 1px solid #3a3a3a;
 }
 
 .idle-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.7);
+    border-color: #409EFF;
 }
 
 .card-image {
@@ -220,19 +244,6 @@
     transform: scale(1.05);
 }
 
-/* 移除图片上的价格标签 */
-/* .price-tag {
-    position: absolute;
-    bottom: 10px;
-    left: 10px;
-    background: rgba(255, 0, 0, 0.8);
-    color: white;
-    padding: 3px 8px;
-    border-radius: 4px;
-    font-weight: bold;
-    font-size: 14px;
-} */
-
 .image-error, .image-loading {
     display: flex;
     flex-direction: column;
@@ -240,7 +251,7 @@
     justify-content: center;
     width: 100%;
     height: 100%;
-    background: #f5f7fa;
+    background: #222;
     color: #909399;
 }
 
@@ -267,7 +278,7 @@
     font-size: 16px;
     font-weight: 600;
     margin-bottom: 8px;
-    color: #333;
+    color: #e0e0e0;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -282,7 +293,7 @@
     color: #409EFF;
 }
 
-/* 新增价格区域样式 */
+/* 价格区域样式 */
 .price-section {
     display: flex;
     justify-content: space-between;
@@ -291,14 +302,14 @@
 }
 
 .price {
-    color: #ff0036;
+    color: #ff6b6b;
     font-size: 18px;
     font-weight: bold;
 }
 
 .location {
     font-size: 12px;
-    color: #999;
+    color: #aaa;
     display: flex;
     align-items: center;
 }
@@ -310,11 +321,11 @@
 .seller-info {
     display: flex;
     align-items: center;
-    justify-content: flex-end; /* 整体靠右 */
+    justify-content: flex-end;
     font-size: 12px;
-    color: #666;
+    color: #aaa;
     padding-top: 8px;
-    border-top: 1px solid #f0f0f0;
+    border-top: 1px solid #3a3a3a;
 }
 
 .seller-avatar {
@@ -331,6 +342,36 @@
 .pagination {
     margin-top: 20px;
     text-align: center;
+}
+
+/* 分页器深色主题 */
+.pagination ::v-deep .el-pagination {
+    background-color: #2d2d2d;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.pagination ::v-deep .el-pagination button,
+.pagination ::v-deep .el-pager li {
+    background-color: #3a3a3a;
+    color: #e0e0e0;
+    border: 1px solid #444;
+}
+
+.pagination ::v-deep .el-pagination button:hover,
+.pagination ::v-deep .el-pager li:hover {
+    color: #409EFF;
+}
+
+.pagination ::v-deep .el-pagination .btn-next,
+.pagination ::v-deep .el-pagination .btn-prev {
+    background-color: #3a3a3a;
+}
+
+.pagination ::v-deep .el-pager li.active {
+    background-color: #409EFF;
+    color: white;
+    border-color: #409EFF;
 }
 
 @media (max-width: 768px) {
@@ -358,6 +399,10 @@
     
     .price {
         font-size: 16px;
+    }
+    
+    .category-tabs ::v-deep .el-tabs--card>.el-tabs__header {
+        background-color: #2d2d2d;
     }
 }
 </style>

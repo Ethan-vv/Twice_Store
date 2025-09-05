@@ -218,9 +218,25 @@
 </script>
 
 <style scoped>
+
+    ::v-deep .el-input .el-input__count {
+        color: #bbb !important;
+        background-color: transparent !important;
+    }
+
+    ::v-deep .el-textarea .el-input__count-inner {
+        color: #bbb !important;
+        background-color: transparent !important;
+    }
+    
+    ::v-deep .el-textarea .el-input__count {
+        color: #bbb !important;
+        background-color: transparent !important;
+    }
+    
     .release-idle-container {
         min-height: 85vh;
-        background-color: #f5f7fa;
+        background-color: #1a1a1a;
         padding: 20px 0;
     }
 
@@ -228,7 +244,7 @@
         font-size: 24px;
         padding: 20px 0;
         font-weight: 600;
-        color: #303133;
+        color: #e0e0e0;
         width: 100%;
         text-align: center;
         letter-spacing: 1px;
@@ -243,6 +259,9 @@
     .form-card {
         border-radius: 8px;
         padding: 20px;
+        background-color: #2d2d2d;
+        border: 1px solid #3a3a3a;
+        color: #e0e0e0;
     }
 
     .input-item {
@@ -256,10 +275,12 @@
     .release-idle-place {
         display: flex;
         align-items: center;
+        flex-direction: column;
+        align-items: flex-start;
     }
 
     .release-tip {
-        color: #606266;
+        color: #bbb;
         margin-bottom: 8px;
         font-size: 14px;
         display: block;
@@ -281,20 +302,29 @@
 
     .release-idle-container-picture-title {
         margin: 10px 0;
-        color: #606266;
+        color: #bbb;
         font-size: 14px;
     }
 
     .uploader {
-        border: 1px dashed #dcdfe6;
+        border: 1px dashed #444;
         border-radius: 6px;
         padding: 20px;
-        background-color: #fafafa;
+        background-color: #222;
         transition: border-color 0.3s;
+        color: #e0e0e0;
     }
 
     .uploader:hover {
         border-color: #409EFF;
+    }
+
+    .el-upload__text {
+        color: #ccc;
+    }
+
+    .el-upload__text em {
+        color: #409EFF;
     }
 
     .el-upload__tip {
@@ -323,6 +353,112 @@
         width: 200px;
         height: 40px;
         font-size: 16px;
+    }
+
+    /* 深色主题的 Element UI 组件样式 */
+    ::v-deep .el-input__inner {
+        background-color: #3a3a3a;
+        border: 1px solid #444;
+        color: #e0e0e0;
+    }
+
+    ::v-deep .el-input__inner:focus {
+        border-color: #409EFF;
+    }
+
+    ::v-deep .el-textarea__inner {
+        background-color: #3a3a3a;
+        border: 1px solid #444;
+        color: #e0e0e0;
+    }
+
+    ::v-deep .el-textarea__inner:focus {
+        border-color: #409EFF;
+    }
+
+    ::v-deep .el-cascader .el-input .el-input__inner {
+        background-color: #3a3a3a;
+        border: 1px solid #444;
+        color: #e0e0e0;
+    }
+
+    ::v-deep .el-select .el-input .el-input__inner {
+        background-color: #3a3a3a;
+        border: 1px solid #444;
+        color: #e0e0e0;
+    }
+
+    ::v-deep .el-input-number {
+        background-color: #3a3a3a;
+    }
+
+    ::v-deep .el-input-number__decrease,
+    ::v-deep .el-input-number__increase {
+        background-color: #333;
+        color: #e0e0e0;
+        border-left: 1px solid #444;
+    }
+
+    ::v-deep .el-input-number__decrease:hover,
+    ::v-deep .el-input-number__increase:hover {
+        background-color: #444;
+        color: #409EFF;
+    }
+
+    ::v-deep .el-input-group__prepend {
+        background-color: #333;
+        border: 1px solid #444;
+        color: #e0e0e0;
+        border-right: none;
+    }
+
+    ::v-deep .el-input-number .el-input__inner {
+        background-color: transparent;
+        border: none;
+    }
+
+    ::v-deep .el-card {
+        background-color: #2d2d2d;
+        border: 1px solid #3a3a3a;
+        color: #e0e0e0;
+    }
+
+    ::v-deep .el-card__body {
+        color: #e0e0e0;
+    }
+
+    ::v-deep .el-upload-dragger {
+        background-color: #222;
+        border: 1px dashed #444;
+    }
+
+    ::v-deep .el-upload-dragger:hover {
+        border-color: #409EFF;
+    }
+
+    ::v-deep .el-dialog {
+        background-color: #2d2d2d;
+    }
+
+    ::v-deep .el-dialog__title {
+        color: #e0e0e0;
+    }
+
+    ::v-deep .el-dialog__body {
+        color: #e0e0e0;
+        padding: 20px;
+    }
+
+    ::v-deep .el-dialog__header {
+        border-bottom: 1px solid #3a3a3a;
+    }
+
+    ::v-deep .el-dialog__headerbtn .el-dialog__close {
+        color: #909399;
+    }
+
+    ::v-deep .el-dialog__headerbtn .el-dialog__close:hover {
+        color: #409EFF;
     }
 
     @media (max-width: 768px) {

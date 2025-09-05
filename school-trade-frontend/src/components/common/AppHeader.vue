@@ -3,7 +3,7 @@
         <div class="header-container">
             <div class="app-name">
                 <router-link to="/">
-                    <img src="../../assets/syslogo.jpg" alt="Logo" class="logo-img">
+                    <img src="../../assets/platformlogo.png" alt="Logo" class="logo-img">
                 </router-link>
             </div>
             <div class="search-container">
@@ -145,10 +145,10 @@
         right: 0;
         width: 100%;
         height: 115px;
-        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        background: linear-gradient(135deg, #000000 0%,#000000 50%, #0a0a0ae1 100%);
         display: flex;
         justify-content: center;
-        border-bottom: 1px solid #eaecef;
+        border-bottom: 1px solid #1c1d1d;
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
         z-index: 1000;
     }
@@ -184,7 +184,7 @@
 
     .custom-search-input /deep/ .el-input__inner {
         border-radius: 20px 0 0 20px;
-        border: 1px solid #dcdfe6;
+        border: 1px solid #3b3b3d;
         border-right: none;
         height: 40px;
         padding-left: 20px;
@@ -195,7 +195,7 @@
         border-radius: 0 20px 20px 0;
         border: 1px solid #409EFF;
         background: #409EFF;
-        color: white;
+        color: rgb(41, 40, 40);
     }
 
     .search-btn {
@@ -228,7 +228,7 @@
     .message-btn {
         border: 1px solid #dcdfe6;
         background: transparent;
-        color: #606266;
+        color: #e5e7eb;
     }
 
     .message-btn:hover {

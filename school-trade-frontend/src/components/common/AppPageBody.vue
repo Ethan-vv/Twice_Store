@@ -27,6 +27,7 @@
         
         /* 页面主体布局优化 */
         .main-container {
+            background-color: #333232;
             margin-top: 35px;
             display: flex;
             justify-content: center;
@@ -36,8 +37,8 @@
         
         .main-content {
             width: 70%;
-            background-color: #ffffff;
-            min-height: 70vh;
+            background-color: #1f1e1eb4;
+            min-height: 100vh;
             border-radius: 12px;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
             padding: 30px;

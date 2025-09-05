@@ -3,7 +3,7 @@
         <el-card class="box-card">
             <div class="login-body">
                 <div class="login-title">
-                    <img src="../../assets/syslogo.jpg" style="width: 150px;position: relative; top: 20px;right: 6px">
+                    <img src="../../assets/platformlogo.png" style="width: 150px;position: relative; top: 20px;right: 6px">
                 </div>
                 <el-form ref="form" :model="userForm">
                     <el-input placeholder="请输入管理员账号" v-model="userForm.accountNumber" class="login-input">
